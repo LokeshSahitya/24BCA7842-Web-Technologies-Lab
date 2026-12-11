@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Question 2</title>
+    <!-- External CSS linked to your matching Question 2 filename -->
+    <link rel="stylesheet" href="Lab 2 Question 2 style.css" />
+</head>
+<body>
+
+<div class="center-container">
+    <form class="signup-form" id="createAccountForm">
+        <div class="form-header">
+            <h2>Create Account</h2>
+        </div>
+
+        <div class="form-body">
+            <!-- Row 1: First Name & Last Name -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First name *</label>
+                    <input type="text" id="firstName" placeholder="enter your first name" required>
+                </div>
+                <div class="form-group">
+                    <label>Last name</label>
+                    <input type="text" id="lastName" placeholder="enter your last name">
+                </div>
+            </div>
+
+            <!-- Row 2: Email -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label>Email*</label>
+                    <input type="email" id="email" placeholder="enter your email" required>
+                </div>
+            </div>
+
+            <!-- Row 3: Password & Confirm Password -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Password *</label>
+                    <input type="password" id="password" placeholder="enter your password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password *</label>
+                    <input type="password" id="confirmPassword" placeholder="enter your password again" required>
+                </div>
+            </div>
+
+            <!-- Row 4: Gender & Hobbies -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <div class="inline-options">
+                        <label><input type="radio" name="gender" value="Male"> Male</label>
+                        <label><input type="radio" name="gender" value="Female"> Female</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Hobbies</label>
+                    <div class="inline-options">
+                        <label><input type="checkbox" name="hobbies" value="Music"> Music</label>
+                        <label><input type="checkbox" name="hobbies" value="Sports"> Sports</label>
+                        <label><input type="checkbox" name="hobbies" value="Travel"> Travel</label>
+                        <label><input type="checkbox" name="hobbies" value="Movies"> Movies</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 5: Source of Income & Income Slider -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Source of Income</label>
+                    <select id="incomeSource">
+                        <option value="Employed">Employed</option>
+                        <option value="Self-Employed">Self-Employed</option>
+                        <option value="Student">Student</option>
+                        <option value="Unemployed">Unemployed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Income</label>
+                    <div class="range-container">
+                        <input type="range" id="incomeRange" min="0" max="100" value="20">
+                        <span id="income-val" class="income-badge">20K</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 6: Upload Profile Picture & Age -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Upload Profile Picture</label>
+                    <input type="file" id="profilePic" class="file-input" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age" value="18" min="1" max="120">
+                </div>
+            </div>
+
+            <!-- Row 7: Bio -->
+            <div class="form-row">
+                <div class="form-group full-width">
+                    <label>Bio</label>
+                    <textarea id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                </div>
+            </div>
+
+            <!-- Status / Validation Feedback Message -->
+            <p id="formMessage" class="form-message"></p>
+        </div>
+
+        <div class="form-footer">
+            <button type="button" id="resetBtn" class="reset-btn">Reset</button>
+            <button type="submit" class="create-btn">Create</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const incomeRange = document.getElementById("incomeRange");
+    const incomeVal = document.getElementById("income-val");
+    const formMessage = document.getElementById("formMessage");
+    const form = document.getElementById("createAccountForm");
+
+    // 1. Live update for the Income Slider
+    incomeRange.addEventListener("input", function() {
+        incomeVal.textContent = this.value + "K";
+    });
+
+    // 2. Reset button handler
+    document.getElementById("resetBtn").addEventListener("click", function() {
+        form.reset();
+        incomeVal.textContent = "20K";
+        formMessage.textContent = "";
+        console.log("Form cleared.");
+    });
+
+    // 3. Create button (Submit) handler with validation & Inspect Console output
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const confirmPassword = document.getElementById("confirmPassword").value;
+
+        // Password match check
+        if (password !== confirmPassword) {
+            formMessage.style.color = "#e74c3c";
+            formMessage.textContent = "Error: Passwords do not match!";
+            console.error("Validation Failed: Passwords do not match.");
+            return;
+        }
+
+        // Get selected Gender
+        const genderInput = document.querySelector('input[name="gender"]:checked');
+        const gender = genderInput ? genderInput.value : "Not specified";
+
+        // Get selected Hobbies
+        const selectedHobbies = Array.from(document.querySelectorAll('input[name="hobbies"]:checked'))
+            .map(cb => cb.value);
+
+        // Get remaining fields
+        const incomeSource = document.getElementById("incomeSource").value;
+        const income = incomeRange.value + "K";
+        const fileInput = document.getElementById("profilePic");
+        const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : "No file chosen";
+        const age = document.getElementById("age").value;
+        const bio = document.getElementById("bio").value.trim();
+
+        // Log complete data object to Inspect -> Console
+        const accountData = {
+            firstName,
+            lastName,
+            email,
+            gender,
+            hobbies: selectedHobbies.length > 0 ? selectedHobbies : "None",
+            incomeSource,
+            income,
+            profilePicture: fileName,
+            age,
+            bio
+        };
+
+        console.log("=== Account Created Successfully ===");
+        console.table(accountData);
+
+        // Display on-screen confirmation
+        formMessage.style.color = "#1bba93";
+        formMessage.textContent = "Account created successfully for " + firstName + " " + lastName + "!";
+    });
+</script>
+
+</body>
+</html>
